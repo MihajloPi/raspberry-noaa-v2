@@ -51,6 +51,15 @@ class Config {
   const ENABLE_RADAR_ANIMATION = '{{ enable_radar_animation|default(false)|lower }}';
   const RADAR_ANIMATION_VIDEO_FILE = '{{ radar_animation_output }}';
 
+  # whether to show the RHMZ skew-T diagram for Nis (fetched by scripts/HIDMET/skewt_nis.sh)
+  const ENABLE_SKEWT_NIS = '{{ enable_skewt_nis|default(false)|lower }}';
+  const SKEWT_NIS_IMAGE_FILE = '{{ skewt_nis_output }}';
+
+  # whether to show the 3D Earth banner on the passes page, and the TLE file it gets the
+  # satellites from (written by scripts/schedule.sh, served by TleController at /tle)
+  const ENABLE_EARTH_HERO = '{{ enable_earth_hero|default(false)|lower }}';
+  const TLE_FILE = '{{ noaa_home }}/tmp/orbit.tle';
+
   # lat and lon coordinates of base station
   const BASE_STATION_LAT = '{{ latitude }}';
   const BASE_STATION_LON = '{{ longitude }}';

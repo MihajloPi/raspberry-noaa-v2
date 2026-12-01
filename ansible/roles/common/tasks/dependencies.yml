@@ -17,6 +17,7 @@
       - airspy
       - hackrf
       - imagemagick
+      - poppler-utils
       - wkhtmltopdf
       - jq
       - libgles-dev

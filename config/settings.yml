@@ -276,6 +276,16 @@ enable_animation: false
 # rolling animation of the last 3 hours below the image animation in the passes view
 enable_radar_animation: true
 
+# whether to download the newest RHMZ radiosonde skew-T diagram for Nis (00/12 UTC, from
+# hidmet.gov.rs/ciril/meteorologija/aero.php) every 30 minutes and show it below the radar animation
+enable_skewt_nis: true
+
+# whether to show the 3D Earth banner at the top of the passes view: photoreal globe with the live
+# day/night line, the ground station, the next pass and the scheduled satellites (from the station's
+# own TLE file, served at /tle) with their footprints and trails. Uses three.js and satellite.js
+# (MIT) and NASA-derived textures, all served locally from webpanel/public/assets/earth/
+enable_earth_hero: true
+
 # operating system configurations
 #   disable_wifi_power_mgmt - if running wireless internet and you want to
 #       disable "sleep" mode of your wifi device (assuming it's wlan0), set

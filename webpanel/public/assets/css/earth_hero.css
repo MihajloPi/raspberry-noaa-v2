@@ -1,0 +1,120 @@
+/* 3D Earth banner at the top of the passes page (assets/js/earth_hero.js) */
+
+#earth-hero {
+  position: relative;
+  /* break out of the bootstrap .container to the full window width */
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-top: -1rem;              /* sit right under the navbar (header has mb-3) */
+  margin-bottom: 1.5rem;
+  height: clamp(380px, 62vh, 680px);
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 60%, #0b1730 0%, #04070f 55%, #000 100%);
+  color: #fff;
+  user-select: none;
+}
+
+#earth-hero canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  touch-action: pan-y;            /* vertical swipe still scrolls the page on phones */
+}
+#earth-hero canvas:active { cursor: grabbing; }
+
+/* static picture shown when WebGL or the scripts are not available */
+#earth-hero .earth-fallback {
+  position: absolute;
+  left: 50%;
+  top: 58%;
+  width: min(70vh, 80vw);
+  height: min(70vh, 80vw);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: url("/assets/earth/earth_day.jpg") center / 200% 100%;
+  box-shadow: 0 0 60px 10px rgba(80, 150, 255, .35), inset -40px -20px 80px rgba(0, 0, 0, .85);
+}
+#earth-hero.webgl-ready .earth-fallback { display: none; }
+
+#earth-hero .earth-title {
+  position: absolute;
+  top: clamp(14px, 4vh, 36px);
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 0 1rem;
+  text-align: center;
+  font-weight: 700;
+  font-size: clamp(1.35rem, 3.4vw, 2.6rem);
+  letter-spacing: .02em;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, .9), 0 0 30px rgba(40, 110, 255, .45);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* HTML labels that follow the station and the satellites */
+#earth-hero .earth-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+#earth-hero .earth-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -150%);
+  padding: 1px 7px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, .55);
+  font: 600 12px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  white-space: nowrap;
+  transition: opacity .25s;
+}
+#earth-hero .earth-label.hidden { opacity: 0; }
+
+/* next pass card */
+#earth-hero .earth-nextpass {
+  position: absolute;
+  right: clamp(10px, 3vw, 32px);
+  bottom: clamp(10px, 3vh, 28px);
+  max-width: 320px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, .15);
+  background: rgba(8, 14, 28, .62);
+  backdrop-filter: blur(6px);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  z-index: 2;
+}
+#earth-hero .earth-nextpass .np-head {
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  opacity: .7;
+}
+#earth-hero .earth-nextpass .np-sat { font-weight: 700; font-size: 16px; }
+#earth-hero .earth-nextpass .np-count { font-variant-numeric: tabular-nums; }
+#earth-hero .earth-nextpass:empty { display: none; }
+
+#earth-hero .earth-note {
+  position: absolute;
+  left: clamp(10px, 3vw, 32px);
+  bottom: clamp(10px, 3vh, 28px);
+  font: 12px system-ui, sans-serif;
+  opacity: .6;
+  z-index: 2;
+}
+
+@media (max-width: 575px) {
+  #earth-hero .earth-nextpass {
+    left: 10px;
+    right: 10px;
+    max-width: none;
+    text-align: center;
+  }
+  #earth-hero .earth-note { bottom: auto; top: 70px; }
+}

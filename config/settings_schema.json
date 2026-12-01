@@ -179,6 +179,8 @@
     "enable_satvis":           { "type": "boolean" },
     "experimental_features":   { "type": "boolean" },
     "enable_radar_animation":  { "type": "boolean" },
+    "enable_skewt_nis":        { "type": "boolean" },
+    "enable_earth_hero":       { "type": "boolean" },
     "enable_animation":        { "type": "boolean" },
     "delete_oldest_n":         { "type": "number" },
     "delete_older_than_n":     { "type": "number" },

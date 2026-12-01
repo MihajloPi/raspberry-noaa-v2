@@ -1,11 +1,43 @@
 {% extends "base.html" %}
 
+{% set earth_hero = constant('Config\\Config::ENABLE_EARTH_HERO') is defined
+                   and constant('Config\\Config::ENABLE_EARTH_HERO') == 'true' %}
+
 {% block stylesheets %}
   <link rel="stylesheet" type="text/css" href="/assets/css/pass_list.css">
+  {% if earth_hero %}
+    <link rel="stylesheet" type="text/css" href="/assets/css/earth_hero.css">
+  {% endif %}
 {% endblock %}
 
 {% block pre_body %}
-  <br><center><h1><strong>YT1GS - Mihajlo's Weather Satellite Receiver</strong></h1></center><br>
+  {% if earth_hero %}
+    {# upcoming active passes for the "next pass" card (times are epoch seconds) #}
+    {% set now_s = 'now'|date('U') %}
+    {% set hero_passes = [] %}
+    {% for p in pass.list %}
+      {% if p.is_active and p.pass_end >= now_s and hero_passes|length < 20 %}
+        {% set hero_passes = hero_passes|merge([{'sat': p.sat_name, 'start': p.pass_start, 'end': p.pass_end,
+                                                 'elev': p.max_elev, 'dir': p.direction}]) %}
+      {% endif %}
+    {% endfor %}
+    <section id="earth-hero"
+             data-lat="{{ constant('Config\\Config::BASE_STATION_LAT') }}"
+             data-lon="{{ constant('Config\\Config::BASE_STATION_LON') }}"
+             data-station-label="YT1GS"
+             data-timezone="{{ constant('Config\\Config::TIMEZONE') }}"
+             data-tle-url="/tle"
+             data-next-passes="{{ hero_passes|json_encode|e('html_attr') }}">
+      <div class="earth-fallback"></div>
+      <canvas aria-hidden="true"></canvas>
+      <div class="earth-labels"></div>
+      <h1 class="earth-title">YT1GS - Mihajlo's Weather Satellite Receiver</h1>
+      <div class="earth-nextpass" aria-live="polite"></div>
+      <div class="earth-note"></div>
+    </section>
+  {% else %}
+    <br><center><h1><strong>YT1GS - Mihajlo's Weather Satellite Receiver</strong></h1></center><br>
+  {% endif %}
 
   <div id="instruments" class="flex-container">
     {% if constant('Config\\Config::ENABLE_SATVIS') == 'true' %}
@@ -28,6 +60,18 @@
       <video playsinline autoplay muted loop controls preload="auto"
              src="{{ constant('Config\\Config::RADAR_ANIMATION_VIDEO_FILE') }}?t={{ "now"|date("U") // 900 }}"
              style="width: 760px; max-width: 100%; height: auto;"></video>
+    </div>
+  {% endif %}
+
+  {% if constant('Config\\Config::ENABLE_SKEWT_NIS') is defined
+        and constant('Config\\Config::ENABLE_SKEWT_NIS') == 'true' %}
+    <br><center><h1><strong>Skew-T Diagram - Niš (RHMZ Serbia)</strong></h1></center><br>
+    <div id="skewt-nis" style="text-align: center;">
+      <a href="https://www.hidmet.gov.rs/ciril/meteorologija/aero.php" target="_blank" rel="noopener">
+        <img src="{{ constant('Config\\Config::SKEWT_NIS_IMAGE_FILE') }}?t={{ "now"|date("U") // 1800 }}"
+             alt="Latest radiosonde skew-T diagram for Niš (13388)" loading="lazy"
+             style="width: 900px; max-width: 100%; height: auto; background: #fff;">
+      </a>
     </div>
   {% endif %}
   <br><br><center><h1><strong>Satellite Analysis & Lightning Strikes For Balkans</strong></h1></center><br>
@@ -150,4 +194,7 @@
 
 {% block js_includes %}
   <script src="/assets/js/tooltips.js"></script>
+  {% if earth_hero %}
+    <script type="module" src="/assets/js/earth_hero.js"></script>
+  {% endif %}
 {% endblock %}

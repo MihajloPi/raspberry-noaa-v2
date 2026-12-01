@@ -21,6 +21,13 @@
     job: "{{ noaa_home }}/scripts/HIDMET/radar_animation.sh >/dev/null 2>&1"
     state: "{{ 'present' if (enable_radar_animation | default(false)) else 'absent' }}"
 
+- name: skew-T Nis cron job (every 30 minutes; soundings appear ~00:20 and ~13:20 UTC)
+  cron:
+    name: skew-T Nis
+    minute: "20,50"
+    job: "{{ noaa_home }}/scripts/HIDMET/skewt_nis.sh >/dev/null 2>&1"
+    state: "{{ 'present' if (enable_skewt_nis | default(false)) else 'absent' }}"
+
 - name: create scheduling cron job @ reboot
   cron:
     name: schedule passes after reboot
