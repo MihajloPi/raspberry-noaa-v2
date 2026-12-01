@@ -58,5 +58,8 @@ METEOR_M2_4_FREQ="137.9000"
 #NOAA19_FREQ="137.1000"
 ELEKTRO_L3_FREQ="1691.0000"
 
+# caption text for the Python push processors (see scripts/push_processors/push_common.py)
+export PUSH_CAPTION_PREFIX PUSH_HASHTAGS
+
 # current date and time
 export START_DATE=$(date '+%d-%m-%Y %H:%M')

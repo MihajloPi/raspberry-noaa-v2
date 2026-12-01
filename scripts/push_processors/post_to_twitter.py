@@ -20,14 +20,12 @@ import os
 import sys
 from requests_oauthlib import OAuth1Session  # installed as a dependency of tweepy
 
+from push_common import build_caption
+
 MEDIA_UPLOAD_URL = 'https://api.x.com/2/media/upload'
 CREATE_POST_URL = 'https://api.x.com/2/tweets'
 MAX_IMAGE_BYTES = 5 * 1024 * 1024  # X limit for tweet_image
 MAX_IMAGES_PER_POST = 4
-
-SERBIAN_FLAG = '\U0001F1F7\U0001F1F8'
-HASHTAGS = ('\n\n#NOAA #NOAA15 #NOAA18 #NOAA19 #MeteorM2_3 #MeteorM2_4 #weather #weathersats '
-            '#APT #LRPT #wxtoimg #MeteorDemod #rtlsdr #gpredict #raspberrypi #RN2 #ISS')
 
 # hints for the most common failures so the log says what to do
 HINTS = {
@@ -94,7 +92,7 @@ def main():
 
     resp = session.post(
       CREATE_POST_URL,
-      json={'text': SERBIAN_FLAG + annotation + HASHTAGS, 'media': {'media_ids': media_ids}},
+      json={'text': build_caption(annotation), 'media': {'media_ids': media_ids}},
       timeout=60,
     )
     if resp.status_code not in (200, 201):

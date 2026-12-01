@@ -190,6 +190,8 @@
     "enable_discord_push":        { "type": "boolean" },
     "discord_noaa_webhook_url":   { "type": "string" },
     "discord_meteor_webhook_url": { "type": "string" },
+    "push_caption_prefix":        { "type": "string" },
+    "push_hashtags":              { "type": "string" },
     "enable_twitter_push":        { "type": "boolean" },
     "enable_mastodon_push":       { "type": "boolean" },
     "enable_bluesky_push":        { "type": "boolean" },
