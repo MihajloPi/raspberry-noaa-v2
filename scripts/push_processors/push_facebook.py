@@ -15,6 +15,8 @@ import sys
 
 import requests
 
+from push_common import build_caption
+
 GRAPH_API_VERSION = "v25.0"
 GRAPH_URL = f"https://graph.facebook.com/{GRAPH_API_VERSION}"
 
@@ -86,12 +88,7 @@ def main():
     if not access_token or not page_id:
         sys.exit("Missing FACEBOOK_ACCESS_TOKEN or FACEBOOK_PAGE_ID in ~/.facebook.conf")
 
-    hashtags = (
-        "#NOAA #NOAA15 #NOAA19 #MeteorM2_3 #MeteorM2_4 #weather "
-        "#weathersats #APT #LRPT #wxtoimg #MeteorDemod #rtlsdr "
-        "#gpredict #raspberrypi #RN2 #ISS"
-    )
-    message = f"{annotation}\n\n{hashtags}"
+    message = build_caption(annotation)
 
     media_ids = []
     for img in img_list:

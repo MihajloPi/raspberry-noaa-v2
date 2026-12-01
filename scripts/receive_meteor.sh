@@ -170,7 +170,12 @@ polar_direction=0
 #---------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 log "Recording ${NOAA_HOME} via $receiver at ${METEOR_FREQUENCY} MHz using SatDump record " "INFO"
-audio_temporary_storage_directory="$(dirname "${RAMFS_FILE_BASE}")"
+# per-pass working directory: SatDump writes its recording and products here and the
+# decoding steps below read them back with relative paths, so work inside it and remove it on exit
+audio_temporary_storage_directory="${NOAA_HOME}/tmp/satdump/${FILENAME_BASE}"
+mkdir -p "$audio_temporary_storage_directory"
+cd "$audio_temporary_storage_directory" || { log "Cannot enter working directory $audio_temporary_storage_directory" "ERROR"; exit 1; }
+trap 'cd "$NOAA_HOME" && rm -rf "${audio_temporary_storage_directory:?}"' EXIT
 log "$SATDUMP live meteor_m2-x_lrpt${mode} $audio_temporary_storage_directory --source $receiver --samplerate $samplerate $ppm_correction ${FREQ_OFFSET} --frequency ${METEOR_FREQUENCY}e6 $sdr_id_option $SDR_DEVICE_ID $gain_option $GAIN $bias_tee_option $finish_processing --fill_missing --timeout $CAPTURE_TIME" "INFO"
 $SATDUMP live meteor_m2-x_lrpt${mode} "$audio_temporary_storage_directory" --source $receiver --samplerate $samplerate $ppm_correction ${FREQ_OFFSET} --frequency "${METEOR_FREQUENCY}e6" $sdr_id_option $SDR_DEVICE_ID $gain_option $GAIN $bias_tee_option $finish_processing --fill_missing --timeout $CAPTURE_TIME >> $NOAA_LOG 2>&1
 mv "$audio_temporary_storage_directory/meteor_m2-x_lrpt${mode}.cadu" "${RAMFS_AUDIO_BASE}.cadu"
@@ -188,7 +193,7 @@ if [[ "$METEOR_DECODER" == "meteordemod" ]]; then
   # fi
 
   log "Running MeteorDemod to demodulate OQPSK file, rectify (spread) images, create heat map and composites and convert them to JPG" "INFO"
-  if [[ "$METEOR_${SAT_NUMBER}_80K_INTERLEAVING" == "true" ]]; then
+  if [[ -n "$mode" ]]; then
     $METEORDEMOD -m oqpsk -diff 1 -int 1 -s 80000 -sat $SAT_NAME_METEORDEMOD -t "$TLE_FILE" -f jpg -i "${RAMFS_AUDIO_BASE}.cadu" -o "$NOAA_HOME/tmp/meteor"  >> $NOAA_LOG 2>&1
   else
     $METEORDEMOD -m oqpsk -diff 1 -s 72000 -sat $SAT_NAME_METEORDEMOD -t "$TLE_FILE" -f jpg -i "${RAMFS_AUDIO_BASE}.cadu" -o "$NOAA_HOME/tmp/meteor" >> $NOAA_LOG 2>&1
@@ -214,7 +219,7 @@ if [[ "$METEOR_DECODER" == "meteordemod" ]]; then
 
   if [ "${CONTRIBUTE_TO_COMMUNITY_COMPOSITES}" == "true" ]; then
     log "Contributing images for creating community composites" "INFO"
-    curl -F "file=@${RAMFS_AUDIO_BASE}.s" "${CONTRIBUTE_TO_COMMUNITY_COMPOSITES_URL}/meteor" >> $NOAA_LOG 2>&1
+    curl -F "file=@${RAMFS_AUDIO_BASE}.cadu" "${CONTRIBUTE_TO_COMMUNITY_COMPOSITES_URL}/meteor" >> $NOAA_LOG 2>&1
   fi
 
   if [ "$DELETE_METEOR_AUDIO" == true ]; then
@@ -469,9 +474,10 @@ if [ -n "$(find /srv/images -maxdepth 1 -type f -name "$(basename "$IMAGE_FILE_B
         if [ "$filesize" -gt 2000000 ]; then
           temp_file="$(mktemp /tmp/bluesky.XXXXXX.jpg)"
           quality=90
-          while [ "$quality" -ge 20 ] && [ "$(stat -c%s "$temp_file")" -gt 2000000 ]; do
-            $CONVERT "$i" -strip -quality "$quality" "$temp_file" >> $NOAA_LOG 2>&1
+          $CONVERT "$i" -strip -quality "$quality" "$temp_file" >> $NOAA_LOG 2>&1
+          while [ "$quality" -gt 20 ] && [ "$(stat -c%s "$temp_file")" -gt 2000000 ]; do
             quality=$((quality - 10))
+            $CONVERT "$i" -strip -quality "$quality" "$temp_file" >> $NOAA_LOG 2>&1
           done
           if [ "$(stat -c%s "$temp_file")" -le 2000000 ]; then
             log "Compressed $i to $(stat -c%s "$temp_file") bytes for Bluesky" "INFO"

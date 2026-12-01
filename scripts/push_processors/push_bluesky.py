@@ -4,6 +4,8 @@ import os
 import sys
 from atproto import Client
 
+from push_common import build_caption
+
 def parse_bluesky_config(file_path):
     with open(file_path, 'r') as file:
         lines = file.readlines()
@@ -54,11 +56,12 @@ else:
 client = Client()
 client.login(bluesky_username_and_server_instance_url, BLUESKY_APP_PASSWORD)
 
-post_text = annotation + '\n\n#NOAA #NOAA15 #NOAA19 #MeteorM2_3 #MeteorM2_4 #weather #weathersats #APT #LRPT #wxtoimg #MeteorDemod #rtlsdr #gpredict #raspberrypi #RN2 #ISS'
+post_text = build_caption(annotation)
 
-image_data = []
-for image_path in images:
-  for i in range(0, 3):
-    with open(image_path[i], 'rb') as f:
+# one post per group of up to 4 images
+for image_group in images:
+  image_data = []
+  for image_path in image_group:
+    with open(image_path, 'rb') as f:
       image_data.append(f.read())
-      client.send_images(text=post_text, images=image_data)
+  client.send_images(text=post_text, images=image_data)

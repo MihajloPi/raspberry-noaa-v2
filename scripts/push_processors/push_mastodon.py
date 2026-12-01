@@ -4,6 +4,8 @@ import os
 import sys
 from mastodon import Mastodon
 
+from push_common import build_caption
+
 def parse_mastodon_config(file_path):
     with open(file_path, 'r') as file:
         lines = file.readlines()
@@ -65,4 +67,4 @@ for image_group in images:
     image_links.append(res)
 
   # create post
-  mastodon.status_post(annotation + '\n\n#NOAA #NOAA15 #NOAA19 #MeteorM2_3 #MeteorM2_4 #weather #weathersats #APT #LRPT #wxtoimg #MeteorDemod #rtlsdr #gpredict #raspberrypi #RN2 #ISS', media_ids=image_links)
+  mastodon.status_post(build_caption(annotation), media_ids=image_links)

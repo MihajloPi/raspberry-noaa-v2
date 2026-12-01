@@ -19,6 +19,8 @@ import time
 
 import requests
 
+from push_common import build_caption
+
 GRAPH_API_VERSION = "v25.0"
 GRAPH_URL = f"https://graph.facebook.com/{GRAPH_API_VERSION}"
 
@@ -110,13 +112,6 @@ def main():
         )
 
     image_urls = [f"https://{website}/images/{image}" for image in images]
-    hashtags = (
-        "#NOAA #NOAA15 #NOAA18 #NOAA19 #MeteorM2_3 #MeteorM2_4 #weather "
-        "#weathersats #APT #LRPT #wxtoimg #MeteorDemod #rtlsdr "
-        "#gpredict #raspberrypi #RN2 #ISS"
-    )
-    caption = f"{annotation}\n\n{hashtags}"
-
     # split into the fewest groups of <= 10, with sizes as even as possible (no lone leftover image)
     n_groups = -(-len(image_urls) // MAX_CAROUSEL_ITEMS)
     base, extra = divmod(len(image_urls), n_groups)
@@ -128,9 +123,9 @@ def main():
 
     failures = 0
     for part, group in enumerate(groups, 1):
-        part_caption = caption
+        part_caption = build_caption(annotation)
         if n_groups > 1:
-            part_caption = f"{annotation} ({part}/{n_groups})\n\n{hashtags}"
+            part_caption = build_caption(annotation, f" ({part}/{n_groups})")
             print(f"--- Post {part}/{n_groups}: {len(group)} image(s)")
         try:
             publish_group(account_id, access_token, group, part_caption)

@@ -253,8 +253,6 @@ log_level: DEBUG
 # the processing and space requirements
 enable_satvis: true
 
-<<<<<<< ours
-=======
 # [Claude AI edit] START - experimental webpanel features flag
 #   experimental_features - whether to enable webpanel features that are still under
 #                           evaluation. Currently this gates the "Satellite view" tab
@@ -263,7 +261,6 @@ enable_satvis: true
 experimental_features: false
 # [Claude AI edit] END
 
->>>>>>> theirs
 
 # whether to enable the "Coronal mass ejection activity" display
 # in the passes view - note that the GIFs can be ~70 MiB and not cached
@@ -314,6 +311,11 @@ pushover_link_url: 'https://<url-to-webpanel>/captures/listImages'
 pushover_apitoken: ''
 pushover_user: ''
 pushover_prio: 0
+# text added to every Twitter/X, Bluesky, Mastodon, Facebook and Instagram post:
+#   push_caption_prefix - put in front of the pass annotation (e.g. a flag emoji); '' for none
+#   push_hashtags       - put on its own line after the annotation; '' for none
+push_caption_prefix: ''
+push_hashtags: '#NOAA #NOAA15 #NOAA19 #MeteorM2_3 #MeteorM2_4 #weather #weathersats #APT #LRPT #wxtoimg #MeteorDemod #rtlsdr #gpredict #raspberrypi #RN2 #ISS'
 enable_twitter_push: false
 enable_bluesky_push: false
 enable_mastodon_push: false
