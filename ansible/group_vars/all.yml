@@ -19,6 +19,7 @@ videos_output: "{{ output_root }}/videos"
 
 # file used for NOAA animations
 noaa_animation_output: "{{ videos_output }}/RollingAnimation.webm"
+radar_animation_output: "{{ videos_output }}/RadarAnimation.webm"
 
 # ramfs location
 ramfs_path: "/var/ramfs"

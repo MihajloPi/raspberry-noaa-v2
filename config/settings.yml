@@ -272,6 +272,10 @@ enable_coronal: false
 # to the processing and space requirements
 enable_animation: false
 
+# whether to download the RHMZ (hidmet.gov.rs) radar composite every 15 minutes and show a
+# rolling animation of the last 3 hours below the image animation in the passes view
+enable_radar_animation: true
+
 # operating system configurations
 #   disable_wifi_power_mgmt - if running wireless internet and you want to
 #       disable "sleep" mode of your wifi device (assuming it's wlan0), set

@@ -47,6 +47,10 @@ class Config {
   const ENABLE_ANIMATION = '{{ enable_animation|lower }}';
   const ANIMATION_VIDEO_FILE = '{{ noaa_animation_output }}';
 
+  # whether to show the RHMZ radar animation (built by scripts/HIDMET/radar_animation.sh)
+  const ENABLE_RADAR_ANIMATION = '{{ enable_radar_animation|default(false)|lower }}';
+  const RADAR_ANIMATION_VIDEO_FILE = '{{ radar_animation_output }}';
+
   # lat and lon coordinates of base station
   const BASE_STATION_LAT = '{{ latitude }}';
   const BASE_STATION_LON = '{{ longitude }}';
