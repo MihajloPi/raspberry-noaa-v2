@@ -247,12 +247,6 @@ web_datetime_format: 'm/d/Y H:i:s'
 # log level for output from scripts
 log_level: DEBUG
 
-# whether to enable the satvis visualization for satellite tracking
-# in the passes view - note that this iframe-driven visualization is
-# by default disabled on "extra-small" devices such as phones due to
-# the processing and space requirements
-enable_satvis: true
-
 # [Claude AI edit] START - experimental webpanel features flag
 #   experimental_features - whether to enable webpanel features that are still under
 #                           evaluation. Currently this gates the "Satellite view" tab

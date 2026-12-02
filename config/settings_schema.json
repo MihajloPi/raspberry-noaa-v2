@@ -176,7 +176,6 @@
       "enum": [ "DEBUG", "WARN", "INFO", "ERROR" ]
     },
     "disable_at_mail":         { "type": "boolean" },
-    "enable_satvis":           { "type": "boolean" },
     "experimental_features":   { "type": "boolean" },
     "enable_radar_animation":  { "type": "boolean" },
     "enable_skewt_nis":        { "type": "boolean" },
@@ -304,7 +303,6 @@
     "web_datetime_format",
     "log_level",
     "disable_at_mail",
-    "enable_satvis",
     "experimental_features",
     "enable_animation",
     "delete_oldest_n",

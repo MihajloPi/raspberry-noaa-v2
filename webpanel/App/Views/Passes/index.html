@@ -40,12 +40,6 @@
   {% endif %}
 
   <div id="instruments" class="flex-container">
-    {% if constant('Config\\Config::ENABLE_SATVIS') == 'true' %}
-      <div id="satvis" class="d-none d-sm-block flex-child">
-        <iframe name="satvis" src="https://satvis.space/?elements=Point,Label,SensorCone&layers=ArcGis&terrain=None&gs={{ constant('Config\\Config::BASE_STATION_LAT') }},{{ constant('Config\\Config::BASE_STATION_LON') }}&tags=Weather"></iframe>
-      </div>
-    {% endif %}
-
     {% if constant('Config\\Config::ENABLE_ANIMATION') == 'true' %}
       <div id="noaa-animation" class="d-none d-sm-block flex-child">
         <video playsinline autoplay muted loop controls src="{{ constant('Config\\Config::ANIMATION_VIDEO_FILE') }}" width="100%" height="100%" type="video/webm, codecs=vp9"></video>
@@ -63,17 +57,6 @@
     </div>
   {% endif %}
 
-  {% if constant('Config\\Config::ENABLE_SKEWT_NIS') is defined
-        and constant('Config\\Config::ENABLE_SKEWT_NIS') == 'true' %}
-    <br><center><h1><strong>Skew-T Diagram - Niš (RHMZ Serbia)</strong></h1></center><br>
-    <div id="skewt-nis" style="text-align: center;">
-      <a href="https://www.hidmet.gov.rs/ciril/meteorologija/aero.php" target="_blank" rel="noopener">
-        <img src="{{ constant('Config\\Config::SKEWT_NIS_IMAGE_FILE') }}?t={{ "now"|date("U") // 1800 }}"
-             alt="Latest radiosonde skew-T diagram for Niš (13388)" loading="lazy"
-             style="width: 900px; max-width: 100%; height: auto; background: #fff;">
-      </a>
-    </div>
-  {% endif %}
   <br><br><center><h1><strong>Satellite Analysis & Lightning Strikes For Balkans</strong></h1></center><br>
   <div style="display: flex; flex-wrap: wrap; justify-content: center;">
   <img src="https://hidmet.gov.rs/data/analiza/SATREP/satrep-evropa.png?timestamp=<%= new Date().getTime() %>" style="width: 555px; max-width: 100%; aspect-ratio: 1/1; display: inline; float: left;"></img>
@@ -144,11 +127,7 @@
               {% endif %}
             </td>
             <td>
-              {% if constant('Config\\Config::ENABLE_SATVIS') == 'true' %}
-                <a href='https://satvis.space/?elements=Point,Label,SensorCone&layers=ArcGis&terrain=None&tags=Weather&sat={{ pass.sat_name }}&gs={{ constant('Config\\Config::BASE_STATION_LAT') }},{{ constant('Config\\Config::BASE_STATION_LON') }}' target='satvis'>{{ pass.sat_name }}</a>
-              {% else %}
-                {{ pass.sat_name }}
-              {% endif %}
+              {{ pass.sat_name }}
             </td>
             <td class="text-center">{{ pass_start }}</td>
             <td class="text-center">{{ pass_end }}</td>
